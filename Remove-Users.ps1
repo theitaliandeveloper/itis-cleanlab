@@ -15,11 +15,11 @@
 # ---------------------------------------------------------------
 $currentIdentity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $principal = New-Object Security.Principal.WindowsPrincipal($currentIdentity)
+
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "Lo script richiede privilegi amministrativi!" -ForegroundColor Yellow
     Write-Host "Riavvio dello script con privilegi di amministratore..." -ForegroundColor Yellow
-    $arguments = "-ExecutionPolicy Bypass -File `"$PSCommandPath`""
-    Start-Process powershell -Verb RunAs -ArgumentList $arguments
+    Start-Process powershell -Verb RunAs -ArgumentList "-ExecutionPolicy Bypass -File `"$PSCommandPath`""
     exit
 }
 
