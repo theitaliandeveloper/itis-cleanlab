@@ -24,7 +24,8 @@ $Whitelist = @(
     "DefaultAccount",
     "WDAGUtilityAccount",
     "Ospite",
-    "Setup"
+    "Setup",
+    "gaia"
 )
 
 # ---------------------------------------------------------------
