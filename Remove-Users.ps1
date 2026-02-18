@@ -1,5 +1,3 @@
-#Requires -RunAsAdministrator
-
 <#
 .SYNOPSIS
     Elimina tutti gli utenti locali e le relative cartelle, eccetto quelli nella whitelist.
@@ -11,6 +9,19 @@
 .NOTES
     Eseguire come Amministratore.
 #>
+
+# ---------------------------------------------------------------
+# UAC - Richiedi i privilegi d'amministratore
+# ---------------------------------------------------------------
+$currentIdentity = [Security.Principal.WindowsIdentity]::GetCurrent()
+$principal = New-Object Security.Principal.WindowsPrincipal($currentIdentity)
+if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Write-Host "Lo script richiede privilegi amministrativi!" -ForegroundColor Yellow
+    Write-Host "Riavvio dello script con privilegi di amministratore..." -ForegroundColor Yellow
+    $arguments = "-ExecutionPolicy Bypass -File `"$PSCommandPath`""
+    Start-Process powershell -Verb RunAs -ArgumentList $arguments
+    exit
+}
 
 # ---------------------------------------------------------------
 # WHITELIST - Utenti da NON eliminare
