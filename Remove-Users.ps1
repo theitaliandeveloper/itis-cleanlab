@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Elimina tutti gli utenti locali e le relative cartelle, eccetto quelli nella whitelist.
+    Script per pulire i PC dell'ITIS da tutti gli utenti.
 
 .DESCRIPTION
     Lo script rimuove gli account utente locali e le cartelle in C:\Users,
@@ -8,6 +8,14 @@
 
 .NOTES
     Eseguire come Amministratore.
+
+.OUTPUTS
+    Lo script stila una lista di utenti da non cancellare e viene stampata.
+    Successivamente, viene stampata la lista degli utenti da eliminare.
+    Una volta ricevuta conferma, lo script elimina gli utenti riportando anche se l'eliminazione è andata a buon fine.
+
+.LINK
+    Sorgente: https://git.vichingo455.qzz.io/emmev-code/itis-cleanlab
 #>
 
 # ---------------------------------------------------------------
@@ -34,9 +42,9 @@ $Whitelist = @(
     "Public",           # alias inglese di "Pubblica"
     "DefaultAccount",
     "WDAGUtilityAccount",
-    "Ospite",
-    "Setup",
-    "gaia"
+    "Ospite", # Ospite (utente locale)
+    "Setup", # Setup (utente locale)
+    "gaia" # Account necessario per autenticazione Google
 )
 
 # ---------------------------------------------------------------
